@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof: bakery costs and plans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="24" rx="17" ry="11" fill="#f5c443"/><path d="M5 22c2-9 9-14 15-14s13 5 15 14c-4 3-10 4-15 4S9 25 5 22z" fill="#c9822b"/><path d="M12 15c3 2 5 6 5 10M20 12c2 3 3 8 2 13M28 15c-2 2-4 6-4 10" stroke="#8a4b17" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Proof</a>
+  <nav class="scroll" aria-label="Pages">
+    <a href="#home">Home</a><a href="#recipes">Recipe costs</a><a href="#sales">Sales log</a><a href="#dashboard">Dashboard</a><a href="#forecast">1 · Forecast</a><a href="#plan">2 · Bake plan</a><a href="#about">How it works</a>
+  </nav>
+</header>
+<div class="notice" role="note">
+  <span><b>Sample data.</b> The recipes use typical grocery prices, and every sale is <b>simulated</b>: a made-up season (Apr to Nov 2026) for a small home bakery. Your edits save in this browser only.</span>
+  <button class="ghost" id="resetBtn" type="button">Reset sample data</button>
+</div>
+
+<main>
+  <section class="view" id="v-home"></section>
+  <section class="view" id="v-recipes"></section>
+  <section class="view" id="v-sales"></section>
+  <section class="view" id="v-dashboard"></section>
+  <section class="view" id="v-forecast"></section>
+  <section class="view" id="v-plan"></section>
+
+  <section class="view" id="v-about">
+    <div class="band head"><h1>How Proof works</h1><p class="lede">Proof is a prototype. This page says what it does, how it does it, and which parts are real, simulated or still missing.</p></div>
+    <div class="band doc">
+      <h2>The loop: cost, sell, predict, decide</h2>
+      <ol class="loop-list">
+        <li><b>Cost.</b> You enter each ingredient's package size and price once. Each recipe lists how much of each ingredient one batch uses. The app works out cost per batch, cost per unit, profit per unit and margin. Change a price in the pantry and every recipe updates.</li>
+        <li><b>Sell.</b> Each selling day (farmstand, market or event, or pre-orders) is logged with the date, the booth fee, whether it rained, and for each product the price, how many were baked and how many sold. Leftovers are baked minus sold.</li>
+        <li><b>Predict (Modules 5 and 6).</b> For each product, a multiple regression estimates units sold from price, venue type, weekend, season and rain. The categorical inputs use dummy variables with one fewer dummy than groups (the farmstand, spring and weekdays are the baselines). The forecast page shows every coefficient with its standard error, t-statistic, p-value and plain-English meaning, plus R², adjusted R² and the standard error of the estimate. Forecasts come with an 80% prediction interval.</li>
+        <li><b>Decide (Modules 1 and 2/3).</b> The forecast becomes the demand cap in an integer program that picks whole batches of each product. It maximizes expected profit subject to oven time, hands-on prep time and an ingredient budget. The LP relaxation is solved with the simplex method so the page can show shadow prices, as in Solver's sensitivity report. The forecast's uncertainty becomes three demand scenarios (slow, typical, busy), and a payoff table compares batch counts by EMV, maximax, maximin and minimax regret, with EVPI. A second payoff table uses the rain coefficient to compare venues when the weather is unknown.</li>
+        <li><b>Check (Module 4).</b> The dashboard gives a 95% confidence interval for average revenue per selling day at each venue, and a two-sample t-test for whether markets really beat the farmstand.</li>
+      </ol>
+
+      <h2>What is real, what is simulated, what is missing</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Part</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Recipe costing, pantry, margins</td><td><span class="tag ok">Working</span></td><td>Real math on whatever you enter. The sample prices are typical grocery prices entered by hand, not looked up live.</td></tr>
+          <tr><td>Sales log, dashboard, CI and t-test</td><td><span class="tag ok">Working</span></td><td>Works on any data you log. The shipped sales history is <b>simulated</b> by <code>sim/simulate.py</code> from a known demand model (seed 301).</td></tr>
+          <tr><td>Regression forecast</td><td><span class="tag ok">Working</span></td><td>Fit live in the browser by ordinary least squares. With the simulated data, it recovers the coefficients the simulation used. That checks the method, not real customer behavior.</td></tr>
+          <tr><td>Bake plan (integer program) and payoff tables</td><td><span class="tag ok">Working</span></td><td>Exact for a bakery-sized problem: every whole-batch plan within the limits is checked. Results were cross-checked against SciPy's solver (<code>analysis/verify_models.py</code>).</td></tr>
+          <tr><td>Saving data</td><td><span class="tag sim">Limited</span></td><td>Saved in this browser only (localStorage). No accounts, no sync between devices.</td></tr>
+          <tr><td>Barcode scan, cheaper-ingredient finder, event finder</td><td><span class="tag miss">Not built</span></td><td>On the roadmap below. Each needs outside data (store price feeds, event listings) that is unreliable or locked behind sign-ins.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Known limits of the model</h2>
+      <ul>
+        <li><b>Sold-out days hide demand.</b> When everything sells, true demand could have been higher, so the regression slightly underestimates it. The forecast page counts how many days sold out. A fix is to log when you sold out, or use a censored-demand model.</li>
+        <li><b>Linear effects.</b> The model assumes each input adds a fixed number of units. Real price response may curve, and rain may hurt a market more than pre-orders. Interaction terms are a next step.</li>
+        <li><b>Extrapolation.</b> The history runs April to November. A December forecast leans on the fall coefficient, and the page warns when that happens.</li>
+        <li><b>Cost uses today's prices.</b> Past months are costed at the current pantry prices, not the prices paid then.</li>
+        <li><b>Leftovers.</b> The bake plan assumes leftovers are worth $0. The payoff table lets you set a day-old resale value.</li>
+      </ul>
+
+      <h2>Where real data would come from</h2>
+      <ul>
+        <li><b>Ingredient prices:</b> receipts, or store websites and apps. Many grocery chains publish shelf prices online, and a few offer developer APIs. Prices change weekly, so the user should be able to update them in seconds.</li>
+        <li><b>Sales:</b> the baker's own log, or exports from a card reader (Square, Clover and similar apps export CSV sales reports with dates and items).</li>
+        <li><b>Weather:</b> free historical and forecast weather data (for example the U.S. National Weather Service API) could fill in the rain column and the chance of rain automatically.</li>
+        <li><b>Events:</b> state farmers-market directories and local event calendars. Access varies, and Facebook events are hard to reach by API.</li>
+      </ul>
+
+      <h2>Roadmap</h2>
+      <ul>
+        <li>Barcode or photo entry for pantry items.</li>
+        <li>A cheaper-ingredient finder that compares stores near a ZIP code.</li>
+        <li>An event finder for farmers markets and craft fairs, ranked by forecast profit after booth fees.</li>
+        <li>Accounts and cloud sync, and card-reader import.</li>
+      </ul>
+      <p class="small">Source code, simulation script, data and README are in the replication package.</p>
+    </div>
+  </section>
+</main>
+<footer class="foot band"><span>Proof, a TO 301 prototype. Sales data shown is simulated.</span><a href="#about">How it works</a></footer>
+
+<script src="js/sample-data.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/optimize.js"></script>
+<script src="js/decision.js"></script>
+<script src="js/store.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

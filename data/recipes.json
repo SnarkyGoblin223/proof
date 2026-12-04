@@ -1,0 +1,237 @@
+[
+ {
+  "id": "cookie",
+  "name": "Chocolate chip cookies",
+  "unit": "cookie",
+  "yield_": 24,
+  "oven": 36,
+  "prep": 25,
+  "price": 2.5,
+  "items": [
+   {
+    "ing": "flour",
+    "qty": 280
+   },
+   {
+    "ing": "butter",
+    "qty": 227
+   },
+   {
+    "ing": "brownsugar",
+    "qty": 200
+   },
+   {
+    "ing": "sugar",
+    "qty": 100
+   },
+   {
+    "ing": "eggs",
+    "qty": 2
+   },
+   {
+    "ing": "vanilla",
+    "qty": 10
+   },
+   {
+    "ing": "soda",
+    "qty": 5
+   },
+   {
+    "ing": "salt",
+    "qty": 6
+   },
+   {
+    "ing": "chips",
+    "qty": 340
+   },
+   {
+    "ing": "bags",
+    "qty": 24
+   }
+  ]
+ },
+ {
+  "id": "sourdough",
+  "name": "Sourdough loaf",
+  "unit": "loaf",
+  "yield_": 2,
+  "oven": 45,
+  "prep": 40,
+  "price": 9.0,
+  "items": [
+   {
+    "ing": "breadflour",
+    "qty": 1000
+   },
+   {
+    "ing": "salt",
+    "qty": 20
+   },
+   {
+    "ing": "loafbags",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "roll",
+  "name": "Cinnamon rolls",
+  "unit": "roll",
+  "yield_": 12,
+  "oven": 30,
+  "prep": 60,
+  "price": 4.0,
+  "items": [
+   {
+    "ing": "flour",
+    "qty": 600
+   },
+   {
+    "ing": "milk",
+    "qty": 240
+   },
+   {
+    "ing": "butter",
+    "qty": 170
+   },
+   {
+    "ing": "sugar",
+    "qty": 100
+   },
+   {
+    "ing": "brownsugar",
+    "qty": 200
+   },
+   {
+    "ing": "eggs",
+    "qty": 2
+   },
+   {
+    "ing": "yeast",
+    "qty": 7
+   },
+   {
+    "ing": "cinnamon",
+    "qty": 15
+   },
+   {
+    "ing": "salt",
+    "qty": 6
+   },
+   {
+    "ing": "creamcheese",
+    "qty": 113
+   },
+   {
+    "ing": "powdered",
+    "qty": 120
+   },
+   {
+    "ing": "vanilla",
+    "qty": 5
+   },
+   {
+    "ing": "bags",
+    "qty": 12
+   }
+  ]
+ },
+ {
+  "id": "banana",
+  "name": "Banana bread",
+  "unit": "loaf",
+  "yield_": 2,
+  "oven": 60,
+  "prep": 20,
+  "price": 10.0,
+  "items": [
+   {
+    "ing": "flour",
+    "qty": 500
+   },
+   {
+    "ing": "bananas",
+    "qty": 6
+   },
+   {
+    "ing": "sugar",
+    "qty": 200
+   },
+   {
+    "ing": "butter",
+    "qty": 115
+   },
+   {
+    "ing": "eggs",
+    "qty": 4
+   },
+   {
+    "ing": "soda",
+    "qty": 10
+   },
+   {
+    "ing": "salt",
+    "qty": 4
+   },
+   {
+    "ing": "vanilla",
+    "qty": 10
+   },
+   {
+    "ing": "loafbags",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "muffin",
+  "name": "Blueberry muffins",
+  "unit": "muffin",
+  "yield_": 12,
+  "oven": 25,
+  "prep": 20,
+  "price": 3.5,
+  "items": [
+   {
+    "ing": "flour",
+    "qty": 375
+   },
+   {
+    "ing": "sugar",
+    "qty": 200
+   },
+   {
+    "ing": "oil",
+    "qty": 120
+   },
+   {
+    "ing": "eggs",
+    "qty": 2
+   },
+   {
+    "ing": "milk",
+    "qty": 240
+   },
+   {
+    "ing": "powder",
+    "qty": 12
+   },
+   {
+    "ing": "salt",
+    "qty": 4
+   },
+   {
+    "ing": "blueberries",
+    "qty": 340
+   },
+   {
+    "ing": "vanilla",
+    "qty": 5
+   },
+   {
+    "ing": "bags",
+    "qty": 12
+   }
+  ]
+ }
+]

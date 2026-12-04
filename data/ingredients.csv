@@ -1,0 +1,22 @@
+id,name,pkg_size,unit,pkg_price,store
+flour,All-purpose flour (5 lb bag),2268,g,3.49,Grocery store
+breadflour,Bread flour (5 lb bag),2268,g,4.99,Grocery store
+sugar,Granulated sugar (4 lb),1814,g,3.79,Grocery store
+brownsugar,Brown sugar (2 lb),907,g,2.99,Grocery store
+butter,Unsalted butter (1 lb),454,g,4.99,Grocery store
+eggs,Large eggs (dozen),12,each,3.29,Grocery store
+chips,Chocolate chips (12 oz),340,g,3.49,Grocery store
+yeast,Active dry yeast (4 oz jar),113,g,6.49,Grocery store
+milk,Whole milk (1 gal),3785,ml,3.69,Grocery store
+cinnamon,Ground cinnamon (2.4 oz),67,g,2.99,Grocery store
+bananas,Bananas (bunch of 6),6,each,1.79,Grocery store
+blueberries,Blueberries (1 pint),340,g,3.99,Grocery store
+soda,Baking soda (1 lb),454,g,1.29,Grocery store
+powder,Baking powder (8 oz),230,g,2.49,Grocery store
+salt,Salt (26 oz),737,g,1.49,Grocery store
+vanilla,Vanilla extract (2 oz),59,ml,5.99,Grocery store
+creamcheese,Cream cheese (8 oz),227,g,2.49,Grocery store
+powdered,Powdered sugar (2 lb),907,g,2.79,Grocery store
+oil,Vegetable oil (48 oz),1419,ml,4.29,Grocery store
+bags,Treat bags (100 pack),100,each,8.99,Online
+loafbags,Bread bags (50 pack),50,each,9.99,Online
