@@ -27,7 +27,9 @@ function scenario() {
   state.recipes.forEach(r => { if (sc.prices[r.id] == null) sc.prices[r.id] = r.price; });
   return sc;
 }
-function limits() { if (!state.limits) state.limits = { oven: 5, prep: 4, budget: 75, off: {} }; return state.limits; }
+function limits() { if (!state.limits) state.limits = { oven: 5, pans: 3, prep: 6, budget: 120, off: {} }; if (state.limits.pans == null) state.limits.pans = 3; return state.limits; }
+const ovenCap = L => L.oven * 60 * Math.max(1, +L.pans || 1);
+const unitsTxt = (n, u) => `${n} ${n === 1 ? u : plural(u)}`;
 
 function forecast(venue, rain, scOverride) {
   const sc = scOverride || scenario(), uc = S.unitCosts(state);
@@ -68,7 +70,7 @@ function renderHome() {
     <p class="arrowed">Each step feeds the next: costs set the margins, sales train the forecast, and the forecast caps the bake plan.</p>
   </div></div>
   <div class="band"><div class="grid">
-    <div class="card"><h3>Why this exists</h3><p>Starting out, I couldn't answer a basic question: what does one cookie actually cost me? Ingredient prices change, every recipe is different, and sales are spread across farmstands, events and customers. Spreadsheets got messy fast. Proof keeps all of it in one place and then answers the next questions: how am I doing, what will sell Saturday, and how much should I bake?</p></div>
+    <div class="card"><h3>Why this exists</h3><p>Starting out, I couldn't answer a basic question: what does one loaf of banana bread actually cost me? Ingredient prices change, every recipe is different, and sales are spread across farmstands, events and customers. Spreadsheets got messy fast. Proof keeps all of it in one place and then answers the next questions: how am I doing, what will sell Saturday, and how much should I bake?</p></div>
     <div class="card"><h3>Try it in two minutes</h3><ol><li>Open <a href="#recipes">Recipe costs</a> and change the butter price. Every recipe's cost updates.</li><li>Open <a href="#forecast">Forecast</a> and pick a date, venue and chance of rain.</li><li>Open <a href="#plan">Bake plan</a> to see how many batches to bake with your oven time and budget, and the payoff tables for risky days.</li></ol></div>
   </div>
   <h2>Where TO 301 shows up</h2>
@@ -112,6 +114,7 @@ function recipeEditor(r) {
     <label>Oven minutes per batch<input data-rf="oven" type="number" min="0" step="5" value="${esc(r.oven)}"></label>
     <label>Hands-on prep minutes<input data-rf="prep" type="number" min="0" step="5" value="${esc(r.prep)}"></label>
   </div>
+  ${r.note ? `<p class="callout small"><b>Recipe card:</b> ${esc(r.note)}</p>` : ''}
   <div class="big" id="rsum"></div>
   <h3>Ingredients in one batch</h3>
   <div class="scroll"><table><thead><tr><th>Ingredient</th><th>Amount</th><th>Unit</th><th class="num">Cost</th><th></th></tr></thead><tbody>
@@ -305,7 +308,7 @@ function runPlan() {
   const L = limits(), sc = scenario();
   const items = forecast().filter(f => f.ok && !L.off[f.r.id]).map(f => ({ id: f.r.id, name: f.r.name, unit: f.r.unit, yield: +f.r.yield, oven: +f.r.oven, prep: +f.r.prep, price: f.price, unitCost: f.unitCost, demand: f.yhat, sd: f.sd }));
   if (!items.length) return null;
-  return { items, res: P.optimize.bakePlan(items, { ovenMin: L.oven * 60, prepMin: L.prep * 60, budget: +L.budget }), fee: sc.fees[sc.venue] || 0 };
+  return { items, res: P.optimize.bakePlan(items, { ovenMin: ovenCap(L), ovenPerHour: 60 * Math.max(1, +L.pans || 1), prepMin: L.prep * 60, budget: +L.budget }), fee: sc.fees[sc.venue] || 0 };
 }
 function renderPlan() {
   const L = limits(), fc = forecast();
@@ -315,10 +318,11 @@ function renderPlan() {
   <div class="band">${feedBanner()}
     <div class="card"><h3>Your limits for this day</h3><div class="fields">
       <label>Oven hours<input data-lim="oven" type="number" min="0" step="0.5" value="${esc(L.oven)}"></label>
+      <label>Loaf pans in the oven at once<input data-lim="pans" type="number" min="1" step="1" value="${esc(L.pans)}"></label>
       <label>Hands-on prep hours<input data-lim="prep" type="number" min="0" step="0.5" value="${esc(L.prep)}"></label>
       <label>Ingredient budget ($)<input data-lim="budget" type="number" min="0" step="5" value="${esc(L.budget)}"></label></div>
       <div class="scroll"><table class="stack"><thead><tr><th>Include</th><th>Product</th><th class="num">Forecast demand</th><th class="num">Per batch</th><th class="num">Oven / prep</th><th class="num">Batch cost</th></tr></thead><tbody>
-      ${fc.filter(f => f.ok).map(f => `<tr><td><input type="checkbox" data-off="${esc(f.r.id)}" ${L.off[f.r.id] ? '' : 'checked'} aria-label="Include ${esc(f.r.name)}"></td><td>${esc(f.r.name)}</td><td class="num">${n1(f.yhat)}</td><td class="num">${esc(f.r.yield)} ${esc(plural(f.r.unit))}</td><td class="num">${esc(f.r.oven)} / ${esc(f.r.prep)} min</td><td class="num">${money(f.unitCost * f.r.yield)}</td></tr>`).join('')}
+      ${fc.filter(f => f.ok).map(f => `<tr><td><input type="checkbox" data-off="${esc(f.r.id)}" ${L.off[f.r.id] ? '' : 'checked'} aria-label="Include ${esc(f.r.name)}"></td><td>${esc(f.r.name)}</td><td class="num">${n1(f.yhat)}</td><td class="num">${esc(unitsTxt(+f.r.yield, f.r.unit))}</td><td class="num">${esc(f.r.oven)} / ${esc(f.r.prep)} min</td><td class="num">${money(f.unitCost * f.r.yield)}</td></tr>`).join('')}
       </tbody></table></div></div>
     <div id="planOut"></div>
     <h2>Risky day? How many batches of one item</h2>
@@ -335,7 +339,7 @@ function renderPlanOut() {
   const { items, res, fee } = pl, ip = res.ip, lp = res.lp;
   const meter = (used, cap, label, fmt) => `<div><div class="row" style="justify-content:space-between"><span>${label}</span><span class="num">${fmt(used)} of ${fmt(cap)}</span></div><div class="meter ${used >= cap - 1e-6 ? 'hot' : ''}"><i style="width:${cap ? Math.min(100, used / cap * 100) : 0}%"></i></div></div>`;
   const hrs = m => (m / 60).toFixed(1) + ' h';
-  const binding = [ip.use.ovenMin >= L.oven * 60 - 25 && 'oven time', ip.use.prepMin >= L.prep * 60 - 20 && 'prep time', ip.use.spend >= L.budget - 5 && 'budget'].filter(Boolean);
+  const binding = [ip.use.ovenMin >= ovenCap(L) - 50 && 'oven time', ip.use.prepMin >= L.prep * 60 - 20 && 'prep time', ip.use.spend >= L.budget - 5 && 'budget'].filter(Boolean);
   const notBaked = items.filter((_, i) => !ip.batches[i]).map(i => i.name.toLowerCase());
   const rows = items.map((it, i) => ({ it, b: ip.batches[i], baked: ip.baked[i], sold: ip.sold[i], profit: it.price * ip.sold[i] - it.unitCost * ip.baked[i] }));
   const sh = lp.shadow || {};
@@ -343,7 +347,7 @@ function renderPlanOut() {
   const formula = `Decision variables: b = batches (whole numbers), s = units sold\n` +
     `Max z = ${items.map((it, i) => `${it.price.toFixed(2)}·${v('s', i)} − ${(it.unitCost * it.yield).toFixed(2)}·${v('b', i)}`).join(' + ').replace(/\+ −/g, '−')}\n` +
     `s.t.\n` + items.map((it, i) => `  ${v('s', i)} ≤ ${it.yield}·${v('b', i)}        (${it.name}: can't sell more than you bake)\n  ${v('s', i)} ≤ ${it.demand.toFixed(1)}        (forecast demand)`).join('\n') +
-    `\n  ${items.map((it, i) => `${it.oven}·${v('b', i)}`).join(' + ')} ≤ ${L.oven * 60}   (oven minutes)` +
+    `\n  ${items.map((it, i) => `${it.oven}·${v('b', i)}`).join(' + ')} ≤ ${ovenCap(L)}   (pan-minutes: ${L.oven} oven hours × 60 × ${L.pans} pans)` +
     `\n  ${items.map((it, i) => `${it.prep}·${v('b', i)}`).join(' + ')} ≤ ${L.prep * 60}   (prep minutes)` +
     `\n  ${items.map((it, i) => `${(it.unitCost * it.yield).toFixed(2)}·${v('b', i)}`).join(' + ')} ≤ ${L.budget}   (ingredient $)` +
     `\n  b ≥ 0 and integer, s ≥ 0\n\n` + items.map((it, i) => `${v('b', i)}, ${v('s', i)} = ${it.name}`).join('\n');
@@ -359,7 +363,7 @@ function renderPlanOut() {
     <p class="small">Checked ${ip.checked.toLocaleString()} whole-batch plans that fit the limits; this one makes the most.</p>
     ${notBaked.length ? `<p class="small">Not baking ${esc(notBaked.join(', '))}: the same oven and prep time earns more elsewhere.</p>` : ''}</div>
     <div class="card"><h3>What's holding you back</h3>
-      ${meter(ip.use.ovenMin, L.oven * 60, 'Oven time', hrs)}${meter(ip.use.prepMin, L.prep * 60, 'Prep time', hrs)}${meter(ip.use.spend, +L.budget, 'Ingredient budget', v => money(v, 0))}
+      ${meter(ip.use.ovenMin / Math.max(1, +L.pans || 1), L.oven * 60, 'Oven time', hrs)}${meter(ip.use.prepMin, L.prep * 60, 'Prep time', hrs)}${meter(ip.use.spend, +L.budget, 'Ingredient budget', v => money(v, 0))}
       <p style="margin-top:12px">${binding.length ? `<b>${esc(binding.join(' and '))}</b> ${binding.length > 1 ? 'are' : 'is'} the tight limit${binding.length > 1 ? 's' : ''}.` : 'No limit is tight: demand is what stops you, so baking more would just add leftovers.'}</p>
       <table><thead><tr><th>One more…</th><th class="num">Shadow price (LP)</th><th class="num">Whole batches</th></tr></thead><tbody>
       <tr><td>hour of oven</td><td class="num">${money(sh.ovenHour || 0)}</td><td class="num">${money(res.bump.oven)}</td></tr>
@@ -380,12 +384,13 @@ function renderEmv() {
   const fc = forecast().filter(f => f.ok), f = fc.find(x => x.r.id === ui.emvPid) || fc[0];
   if (!f) { $('#emvCard').innerHTML = '<p>Log some sales first.</p>'; return; }
   const states = emvStates(f), salv = +(ui.salvage ?? 0) / 100, Y = +f.r.yield;
-  const maxB = Math.min(10, Math.ceil(Math.max(...states.map(s => s.demand)) / Y) + 1);
-  const alts = Array.from({ length: maxB + 1 }, (_, b) => b);
+  const dmin = Math.min(...states.map(s => s.demand)), dmax = Math.max(...states.map(s => s.demand));
+  const loB = Math.max(0, Math.floor(dmin / Y) - 1), hiB = Math.ceil(dmax / Y) + 1, step = Math.max(1, Math.ceil((hiB - loB) / 9));
+  const alts = []; for (let b = loB; b <= hiB; b += step) alts.push(b);
   const pay = (b, s) => { const baked = b * Y, sold = Math.min(baked, s.demand); return f.price * sold + salv * f.price * (baked - sold) - f.unitCost * baked; };
   const A = P.decision.analyze(alts, states, pay), pk = A.pick;
   const tag = i => [pk.emv === i && 'EMV', pk.maximax === i && 'maximax', pk.maximin === i && 'maximin', pk.minimaxRegret === i && 'minimax regret'].filter(Boolean).map(t => `<span class="tag ok">${t}</span>`).join(' ');
-  const bl = b => `${b} batch${b === 1 ? '' : 'es'} (${b * Y})`;
+  const bl = b => Y === 1 ? unitsTxt(b, f.r.unit) : `${b} batch${b === 1 ? '' : 'es'} (${b * Y})`;
   $('#emvCard').innerHTML = `<div class="fields">
     <label>Product<select id="emvPid">${fc.map(x => `<option value="${esc(x.r.id)}" ${x.r.id === f.r.id ? 'selected' : ''}>${esc(x.r.name)}</option>`).join('')}</select></label>
     <label>Leftovers resell at (% of price)<input id="salv" type="number" min="0" max="100" step="5" value="${esc(ui.salvage ?? 0)}"></label></div>

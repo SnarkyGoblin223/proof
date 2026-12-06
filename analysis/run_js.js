@@ -12,5 +12,5 @@ for (const r of st.recipes) {
   out.demand[r.id] = P.stats.predict(m, P.store.xRow(r.price, SCEN.venue, SCEN.date, SCEN.rain)).yhat;
 }
 const items = st.recipes.map(r => ({ id: r.id, yield: r.yield, oven: r.oven, prep: r.prep, price: r.price, unitCost: uc[r.id], demand: out.demand[r.id] }));
-out.plan = P.optimize.bakePlan(items, { ovenMin: 300, prepMin: 240, budget: 75 });
+out.plan = P.optimize.bakePlan(items, { ovenMin: 900, ovenPerHour: 180, prepMin: 360, budget: 120 });
 console.log(JSON.stringify(out));

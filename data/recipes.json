@@ -1,236 +1,153 @@
 [
  {
-  "id": "cookie",
-  "name": "Chocolate chip cookies",
-  "unit": "cookie",
-  "yield_": 24,
-  "oven": 36,
-  "prep": 25,
-  "price": 2.5,
-  "items": [
-   {
-    "ing": "flour",
-    "qty": 280
-   },
-   {
-    "ing": "butter",
-    "qty": 227
-   },
-   {
-    "ing": "brownsugar",
-    "qty": 200
-   },
-   {
-    "ing": "sugar",
-    "qty": 100
-   },
-   {
-    "ing": "eggs",
-    "qty": 2
-   },
-   {
-    "ing": "vanilla",
-    "qty": 10
-   },
-   {
-    "ing": "soda",
-    "qty": 5
-   },
-   {
-    "ing": "salt",
-    "qty": 6
-   },
-   {
-    "ing": "chips",
-    "qty": 340
-   },
-   {
-    "ing": "bags",
-    "qty": 24
-   }
-  ]
- },
- {
-  "id": "sourdough",
-  "name": "Sourdough loaf",
-  "unit": "loaf",
-  "yield_": 2,
-  "oven": 45,
-  "prep": 40,
-  "price": 9.0,
-  "items": [
-   {
-    "ing": "breadflour",
-    "qty": 1000
-   },
-   {
-    "ing": "salt",
-    "qty": 20
-   },
-   {
-    "ing": "loafbags",
-    "qty": 2
-   }
-  ]
- },
- {
-  "id": "roll",
-  "name": "Cinnamon rolls",
-  "unit": "roll",
-  "yield_": 12,
-  "oven": 30,
-  "prep": 60,
-  "price": 4.0,
-  "items": [
-   {
-    "ing": "flour",
-    "qty": 600
-   },
-   {
-    "ing": "milk",
-    "qty": 240
-   },
-   {
-    "ing": "butter",
-    "qty": 170
-   },
-   {
-    "ing": "sugar",
-    "qty": 100
-   },
-   {
-    "ing": "brownsugar",
-    "qty": 200
-   },
-   {
-    "ing": "eggs",
-    "qty": 2
-   },
-   {
-    "ing": "yeast",
-    "qty": 7
-   },
-   {
-    "ing": "cinnamon",
-    "qty": 15
-   },
-   {
-    "ing": "salt",
-    "qty": 6
-   },
-   {
-    "ing": "creamcheese",
-    "qty": 113
-   },
-   {
-    "ing": "powdered",
-    "qty": 120
-   },
-   {
-    "ing": "vanilla",
-    "qty": 5
-   },
-   {
-    "ing": "bags",
-    "qty": 12
-   }
-  ]
- },
- {
   "id": "banana",
   "name": "Banana bread",
   "unit": "loaf",
-  "yield_": 2,
-  "oven": 60,
-  "prep": 20,
-  "price": 10.0,
+  "yield_": 1,
+  "oven": 55,
+  "prep": 15,
+  "price": 9.0,
+  "note": "3 bananas, 1/3 cup butter, 3/4 cup sugar, 2 eggs, 1 tsp baking soda, 1 tbsp vanilla, 1 1/2 cups flour. Mix, pour into a greased pan, bake at 350\u00b0F for 55 min. Alternate: 325\u00b0F for 50 min plus a 3 min broil for color.",
   "items": [
    {
     "ing": "flour",
-    "qty": 500
-   },
-   {
-    "ing": "bananas",
-    "qty": 6
-   },
-   {
-    "ing": "sugar",
-    "qty": 200
+    "qty": 188
    },
    {
     "ing": "butter",
-    "qty": 115
+    "qty": 76
+   },
+   {
+    "ing": "sugar",
+    "qty": 150
    },
    {
     "ing": "eggs",
-    "qty": 4
+    "qty": 2
    },
    {
     "ing": "soda",
-    "qty": 10
-   },
-   {
-    "ing": "salt",
-    "qty": 4
+    "qty": 6
    },
    {
     "ing": "vanilla",
-    "qty": 10
+    "qty": 15
+   },
+   {
+    "ing": "bananas",
+    "qty": 3
    },
    {
     "ing": "loafbags",
-    "qty": 2
+    "qty": 1
    }
   ]
  },
  {
-  "id": "muffin",
-  "name": "Blueberry muffins",
-  "unit": "muffin",
-  "yield_": 12,
-  "oven": 25,
-  "prep": 20,
-  "price": 3.5,
+  "id": "chipbanana",
+  "name": "Chocolate chip banana bread",
+  "unit": "loaf",
+  "yield_": 1,
+  "oven": 55,
+  "prep": 15,
+  "price": 11.0,
+  "note": "Same as banana bread plus about 1/2 cup chocolate chips (the amount is an estimate). Reese's chips work too.",
   "items": [
    {
     "ing": "flour",
-    "qty": 375
+    "qty": 188
+   },
+   {
+    "ing": "butter",
+    "qty": 76
    },
    {
     "ing": "sugar",
-    "qty": 200
-   },
-   {
-    "ing": "oil",
-    "qty": 120
+    "qty": 150
    },
    {
     "ing": "eggs",
     "qty": 2
    },
    {
-    "ing": "milk",
-    "qty": 240
+    "ing": "soda",
+    "qty": 6
    },
    {
-    "ing": "powder",
-    "qty": 12
+    "ing": "vanilla",
+    "qty": 15
    },
    {
-    "ing": "salt",
-    "qty": 4
+    "ing": "bananas",
+    "qty": 3
    },
    {
-    "ing": "blueberries",
-    "qty": 340
+    "ing": "loafbags",
+    "qty": 1
+   },
+   {
+    "ing": "chips",
+    "qty": 85
+   }
+  ]
+ },
+ {
+  "id": "pumpkin",
+  "name": "Pumpkin bread",
+  "unit": "loaf",
+  "yield_": 1,
+  "oven": 50,
+  "prep": 20,
+  "price": 10.0,
+  "note": "1 1/2 cups flour, 3/4 cup pumpkin puree, 3/4 cup sugar, 1/4 cup vegetable oil, 1/4 cup melted butter, 2 large eggs, 1 tsp vanilla, 2 tsp pumpkin pie spice, 1/2 tsp baking soda, 1 tsp baking powder, 1/4 tsp salt. Mix wet first, then mix in dry. Bake at 350\u00b0F for 50 min.",
+  "items": [
+   {
+    "ing": "flour",
+    "qty": 188
+   },
+   {
+    "ing": "pumpkin",
+    "qty": 184
+   },
+   {
+    "ing": "sugar",
+    "qty": 150
+   },
+   {
+    "ing": "oil",
+    "qty": 59
+   },
+   {
+    "ing": "butter",
+    "qty": 57
+   },
+   {
+    "ing": "eggs",
+    "qty": 2
    },
    {
     "ing": "vanilla",
     "qty": 5
    },
    {
-    "ing": "bags",
-    "qty": 12
+    "ing": "spice",
+    "qty": 5.6
+   },
+   {
+    "ing": "soda",
+    "qty": 3
+   },
+   {
+    "ing": "powder",
+    "qty": 4
+   },
+   {
+    "ing": "salt",
+    "qty": 1.5
+   },
+   {
+    "ing": "loafbags",
+    "qty": 1
    }
   ]
  }

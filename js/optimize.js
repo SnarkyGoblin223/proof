@@ -5,7 +5,7 @@
      maximize   sum_i ( price_i * s_i  -  unitCost_i * yield_i * b_i )
      subject to s_i <= yield_i * b_i          (can't sell what you didn't bake)
                 s_i <= forecastDemand_i       (the PREDICT stage feeds in here)
-                sum_i ovenMin_i * b_i <= oven minutes available
+                sum_i ovenMin_i * b_i <= oven hours * 60 * pans that fit at once (pan-minutes)
                 sum_i prepMin_i * b_i <= prep minutes available
                 sum_i unitCost_i * yield_i * b_i <= ingredient budget
    The LP relaxation is solved with the simplex method (gives shadow prices, like Solver's
@@ -47,7 +47,7 @@
     if (res.status !== 'optimal') return res;
     const d = res.duals.slice(2 * n);
     return { batches: res.x.slice(0, n), sold: res.x.slice(n), profit: res.z,
-             shadow: { ovenHour: d[0] * 60, prepHour: d[1] * 60, budgetDollar: d[2] } };
+             shadow: { ovenHour: d[0] * (lim.ovenPerHour || 60), prepHour: d[1] * 60, budgetDollar: d[2] } };
   }
 
   function integerPlan(items, lim) {
@@ -86,7 +86,7 @@
     const ip = integerPlan(items, lim), lp = lpRelaxation(items, lim);
     // "What is one more hour worth?" for the integer plan: re-solve with the limit raised.
     const bump = {
-      oven: integerPlan(items, { ...lim, ovenMin: lim.ovenMin + 60 }).profit - ip.profit,
+      oven: integerPlan(items, { ...lim, ovenMin: lim.ovenMin + (lim.ovenPerHour || 60) }).profit - ip.profit,
       prep: integerPlan(items, { ...lim, prepMin: lim.prepMin + 60 }).profit - ip.profit,
       budget: integerPlan(items, { ...lim, budget: lim.budget + 10 }).profit - ip.profit,
     };

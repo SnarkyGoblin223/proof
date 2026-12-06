@@ -2,7 +2,7 @@
    and the regression design (which inputs go into the demand forecast). */
 (function (root) {
   const P = (root.Proof = root.Proof || {});
-  const KEY = 'proof-bakery-v1';
+  const KEY = 'proof-bakery-v2';   // v2: Giovanni's real recipes
   const clone = o => JSON.parse(JSON.stringify(o));
 
   /* ---------- persistence ---------- */

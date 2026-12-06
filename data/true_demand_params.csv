@@ -1,6 +1,4 @@
 product,base_units_at_ref_price,ref_price,price_slope,market,direct,weekend,summer,fall,rain,noise_sd
-cookie,22,2.5,-8.0,18,-10,6,3,5,-6,4.0
-sourdough,6,9.0,-1.5,6,-2,2,-1,2,-2,1.5
-roll,9,4.0,-4.0,10,-3,5,-1,4,-3,2.5
-banana,3,10.0,-0.8,3,0,1,0,1,-1,1.0
-muffin,10,3.5,-5.0,9,-4,3,4,0,-3,2.5
+banana,5,9.0,-1.2,7,-1,2.0,0.0,2.0,-2.0,1.6
+chipbanana,3,11.0,-1.0,5,0,1.5,0.5,1.0,-1.5,1.3
+pumpkin,2,10.0,-1.0,5,1,1.5,-1.0,6.0,-1.5,1.5

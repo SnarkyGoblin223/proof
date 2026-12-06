@@ -8,7 +8,7 @@ with no server and no API keys, for home and farmstand bakers. It does four thin
 3. **Predict.** A per-product multiple regression with dummy variables forecasts units sold from price, venue, weekend, season and rain (Modules 5 and 6).
 4. **Decide.** An integer program picks how many batches to bake under oven, prep and budget limits, with the forecast as the demand cap (Module 1). Payoff tables (EMV, maximax, maximin, minimax regret, EVPI) choose how many batches to bake and which venue to sell at when demand and weather are uncertain.
 
-**All sales data is simulated** by `sim/simulate.py` (seed 301). Ingredient prices are typical grocery prices entered by hand.
+The recipes (banana bread, chocolate chip banana bread, pumpkin bread) are Giovanni's real recipes, converted from cups and spoons to grams in `sim/simulate.py`. **Ingredient prices are estimates** entered by hand, and **all sales data is simulated** by `sim/simulate.py` (seed 301).
 
 ## Run it
 

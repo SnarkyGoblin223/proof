@@ -18,7 +18,7 @@
   </nav>
 </header>
 <div class="notice" role="note">
-  <span><b>Sample data.</b> The recipes use typical grocery prices, and every sale is <b>simulated</b>: a made-up season (Apr to Nov 2026) for a small home bakery. Your edits save in this browser only.</span>
+  <span><b>Sample data.</b> The banana and pumpkin bread recipes are my real ones. Ingredient prices are <b>estimates</b> (edit them in the pantry), and every sale is <b>simulated</b>: a made-up season, Apr to Nov 2026. Your edits save in this browser only.</span>
   <button class="ghost" id="resetBtn" type="button">Reset sample data</button>
 </div>
 
@@ -38,7 +38,7 @@
         <li><b>Cost.</b> You enter each ingredient's package size and price once. Each recipe lists how much of each ingredient one batch uses. The app works out cost per batch, cost per unit, profit per unit and margin. Change a price in the pantry and every recipe updates.</li>
         <li><b>Sell.</b> Each selling day (farmstand, market or event, or pre-orders) is logged with the date, the booth fee, whether it rained, and for each product the price, how many were baked and how many sold. Leftovers are baked minus sold.</li>
         <li><b>Predict (Modules 5 and 6).</b> For each product, a multiple regression estimates units sold from price, venue type, weekend, season and rain. The categorical inputs use dummy variables with one fewer dummy than groups (the farmstand, spring and weekdays are the baselines). The forecast page shows every coefficient with its standard error, t-statistic, p-value and plain-English meaning, plus R², adjusted R² and the standard error of the estimate. Forecasts come with an 80% prediction interval.</li>
-        <li><b>Decide (Modules 1 and 2/3).</b> The forecast becomes the demand cap in an integer program that picks whole batches of each product. It maximizes expected profit subject to oven time, hands-on prep time and an ingredient budget. The LP relaxation is solved with the simplex method so the page can show shadow prices, as in Solver's sensitivity report. The forecast's uncertainty becomes three demand scenarios (slow, typical, busy), and a payoff table compares batch counts by EMV, maximax, maximin and minimax regret, with EVPI. A second payoff table uses the rain coefficient to compare venues when the weather is unknown.</li>
+        <li><b>Decide (Modules 1 and 2/3).</b> The forecast becomes the demand cap in an integer program that picks whole loaves of each product. It maximizes expected profit subject to oven time (oven hours times the loaf pans that fit at once), hands-on prep time and an ingredient budget. The LP relaxation is solved with the simplex method so the page can show shadow prices, as in Solver's sensitivity report. The forecast's uncertainty becomes three demand scenarios (slow, typical, busy), and a payoff table compares batch counts by EMV, maximax, maximin and minimax regret, with EVPI. A second payoff table uses the rain coefficient to compare venues when the weather is unknown.</li>
         <li><b>Check (Module 4).</b> The dashboard gives a 95% confidence interval for average revenue per selling day at each venue, and a two-sample t-test for whether markets really beat the farmstand.</li>
       </ol>
 
@@ -46,7 +46,7 @@
       <div class="scroll"><table class="stack">
         <thead><tr><th>Part</th><th>Status</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td>Recipe costing, pantry, margins</td><td><span class="tag ok">Working</span></td><td>Real math on whatever you enter. The sample prices are typical grocery prices entered by hand, not looked up live.</td></tr>
+          <tr><td>Recipe costing, pantry, margins</td><td><span class="tag ok">Working</span></td><td>Real math on whatever you enter. The banana bread, chocolate chip banana bread and pumpkin bread recipes are my own, converted from cups and spoons to grams. Package prices are estimates entered by hand, not looked up live. The chocolate chip amount is an estimate too.</td></tr>
           <tr><td>Sales log, dashboard, CI and t-test</td><td><span class="tag ok">Working</span></td><td>Works on any data you log. The shipped sales history is <b>simulated</b> by <code>sim/simulate.py</code> from a known demand model (seed 301).</td></tr>
           <tr><td>Regression forecast</td><td><span class="tag ok">Working</span></td><td>Fit live in the browser by ordinary least squares. With the simulated data, it recovers the coefficients the simulation used. That checks the method, not real customer behavior.</td></tr>
           <tr><td>Bake plan (integer program) and payoff tables</td><td><span class="tag ok">Working</span></td><td>Exact for a bakery-sized problem: every whole-batch plan within the limits is checked. Results were cross-checked against SciPy's solver (<code>analysis/verify_models.py</code>).</td></tr>

@@ -43,16 +43,16 @@ for r in recipes:
     print(f"   {r['id']:10s} n={n}  R2={r2:.3f}  max difference vs website = {diff:.2e}")
 print("   PASS" if worst < 1e-6 else "   FAIL")
 
-print("\n2) Bake plan: scipy MILP vs website (Oct 17 2026 market, 30% rain, 5h oven, 4h prep, $75)")
+print("\n2) Bake plan: scipy MILP vs website (Oct 17 2026 market, 30% rain, 5 oven hours x 3 loaf pans = 900 pan-min, 6h prep, $120)")
 uc, D = js["unitCost"], js["demand"]; n = len(recipes)
 # variables [b_1..b_n, s_1..s_n]; milp minimizes, so negate profit
 c = np.array([uc[r["id"]] * r["yield_"] for r in recipes] + [-r["price"] for r in recipes])
 A, lo, hi = [], [], []
 for i, r in enumerate(recipes):
     row = np.zeros(2 * n); row[n + i] = 1; row[i] = -r["yield_"]; A.append(row); lo.append(-np.inf); hi.append(0)
-A.append(np.r_[[r["oven"] for r in recipes], np.zeros(n)]); lo.append(-np.inf); hi.append(300)
-A.append(np.r_[[r["prep"] for r in recipes], np.zeros(n)]); lo.append(-np.inf); hi.append(240)
-A.append(np.r_[[uc[r["id"]] * r["yield_"] for r in recipes], np.zeros(n)]); lo.append(-np.inf); hi.append(75)
+A.append(np.r_[[r["oven"] for r in recipes], np.zeros(n)]); lo.append(-np.inf); hi.append(900)
+A.append(np.r_[[r["prep"] for r in recipes], np.zeros(n)]); lo.append(-np.inf); hi.append(360)
+A.append(np.r_[[uc[r["id"]] * r["yield_"] for r in recipes], np.zeros(n)]); lo.append(-np.inf); hi.append(120)
 ub = [np.inf] * n + [max(0, D[r["id"]]) for r in recipes]
 res = milp(c, constraints=LinearConstraint(np.array(A), lo, hi), integrality=[1] * n + [0] * n,
            bounds=Bounds([0] * 2 * n, ub))

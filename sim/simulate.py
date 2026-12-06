@@ -25,49 +25,51 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA, JS = ROOT / "data", ROOT / "js"
 
 # ---------------------------------------------------------------------------
-# 1. Pantry. Prices are rough Midwest grocery-store prices (late 2026 guess),
-#    entered by hand. Units are always g, ml or each so recipes stay simple.
+# 1. Pantry and recipes.
+#    The two recipes are Giovanni's real ones (from his handwritten recipe cards),
+#    converted from cups and spoons to grams / ml / each. Package prices are ESTIMATES
+#    of Midwest grocery prices (late 2026), entered by hand; edit them in the app.
+#    Conversions: 1 cup flour = 125 g, 1 cup sugar = 200 g, 1 cup butter = 227 g,
+#    1 cup pumpkin puree = 245 g, 1 cup oil = 237 ml, 1 tbsp = 15 ml, 1 tsp = 5 ml,
+#    1 tsp baking soda = 6 g, 1 tsp baking powder = 4 g, 1 tsp salt = 6 g,
+#    1 tsp pumpkin pie spice = 2.8 g.
 # ---------------------------------------------------------------------------
 INGREDIENTS = [
-    # id, name, package size, unit, package price, where bought
-    ("flour",      "All-purpose flour (5 lb bag)", 2268, "g",    3.49, "Grocery store"),
-    ("breadflour", "Bread flour (5 lb bag)",       2268, "g",    4.99, "Grocery store"),
-    ("sugar",      "Granulated sugar (4 lb)",      1814, "g",    3.79, "Grocery store"),
-    ("brownsugar", "Brown sugar (2 lb)",            907, "g",    2.99, "Grocery store"),
-    ("butter",     "Unsalted butter (1 lb)",        454, "g",    4.99, "Grocery store"),
-    ("eggs",       "Large eggs (dozen)",             12, "each", 3.29, "Grocery store"),
-    ("chips",      "Chocolate chips (12 oz)",       340, "g",    3.49, "Grocery store"),
-    ("yeast",      "Active dry yeast (4 oz jar)",   113, "g",    6.49, "Grocery store"),
-    ("milk",       "Whole milk (1 gal)",           3785, "ml",   3.69, "Grocery store"),
-    ("cinnamon",   "Ground cinnamon (2.4 oz)",       67, "g",    2.99, "Grocery store"),
-    ("bananas",    "Bananas (bunch of 6)",            6, "each", 1.79, "Grocery store"),
-    ("blueberries","Blueberries (1 pint)",          340, "g",    3.99, "Grocery store"),
-    ("soda",       "Baking soda (1 lb)",            454, "g",    1.29, "Grocery store"),
-    ("powder",     "Baking powder (8 oz)",          230, "g",    2.49, "Grocery store"),
-    ("salt",       "Salt (26 oz)",                  737, "g",    1.49, "Grocery store"),
-    ("vanilla",    "Vanilla extract (2 oz)",         59, "ml",   5.99, "Grocery store"),
-    ("creamcheese","Cream cheese (8 oz)",           227, "g",    2.49, "Grocery store"),
-    ("powdered",   "Powdered sugar (2 lb)",         907, "g",    2.79, "Grocery store"),
-    ("oil",        "Vegetable oil (48 oz)",        1419, "ml",   4.29, "Grocery store"),
-    ("bags",       "Treat bags (100 pack)",         100, "each", 8.99, "Online"),
-    ("loafbags",   "Bread bags (50 pack)",           50, "each", 9.99, "Online"),
+    # id, name, package size, unit, package price (estimate), where bought
+    ("flour",    "All-purpose flour (5 lb bag)",      2268, "g",    3.49, "Grocery store"),
+    ("sugar",    "Granulated sugar (4 lb bag)",       1814, "g",    3.79, "Grocery store"),
+    ("butter",   "Unsalted butter (1 lb)",             454, "g",    4.99, "Grocery store"),
+    ("eggs",     "Large eggs (dozen)",                  12, "each", 3.29, "Grocery store"),
+    ("bananas",  "Bananas (about 6 per bunch)",          6, "each", 1.79, "Grocery store"),
+    ("soda",     "Baking soda (1 lb box)",             454, "g",    1.29, "Grocery store"),
+    ("powder",   "Baking powder (8 oz)",               230, "g",    2.49, "Grocery store"),
+    ("salt",     "Salt (26 oz)",                       737, "g",    1.49, "Grocery store"),
+    ("vanilla",  "Vanilla extract (2 oz)",              59, "ml",   5.99, "Grocery store"),
+    ("pumpkin",  "Pumpkin puree (15 oz can)",          425, "g",    2.19, "Grocery store"),
+    ("oil",      "Vegetable oil (48 oz)",             1419, "ml",   4.29, "Grocery store"),
+    ("spice",    "Pumpkin pie spice (1.12 oz jar)",     32, "g",    5.49, "Grocery store"),
+    ("chips",    "Chocolate chips (12 oz bag)",        340, "g",    3.49, "Grocery store"),
+    ("loafbags", "Bread bags (50 pack)",                50, "each", 9.99, "Online"),
 ]
 
-# Recipes: amounts per batch. oven = minutes the oven is busy per batch,
-# prep = hands-on minutes per batch. price = current selling price per unit.
+# Amounts per batch (one recipe = one loaf). oven = minutes in the oven, prep = hands-on
+# minutes, price = current selling price per loaf (prices are a starting guess).
+BANANA = dict(flour=188, butter=76, sugar=150, eggs=2, soda=6, vanilla=15, bananas=3, loafbags=1)
 RECIPES = [
-    dict(id="cookie", name="Chocolate chip cookies", unit="cookie", yield_=24, oven=36, prep=25, price=2.50,
-         items=dict(flour=280, butter=227, brownsugar=200, sugar=100, eggs=2, vanilla=10, soda=5, salt=6, chips=340, bags=24)),
-    dict(id="sourdough", name="Sourdough loaf", unit="loaf", yield_=2, oven=45, prep=40, price=9.00,
-         items=dict(breadflour=1000, salt=20, loafbags=2)),
-    dict(id="roll", name="Cinnamon rolls", unit="roll", yield_=12, oven=30, prep=60, price=4.00,
-         items=dict(flour=600, milk=240, butter=170, sugar=100, brownsugar=200, eggs=2, yeast=7, cinnamon=15,
-                    salt=6, creamcheese=113, powdered=120, vanilla=5, bags=12)),
-    dict(id="banana", name="Banana bread", unit="loaf", yield_=2, oven=60, prep=20, price=10.00,
-         items=dict(flour=500, bananas=6, sugar=200, butter=115, eggs=4, soda=10, salt=4, vanilla=10, loafbags=2)),
-    dict(id="muffin", name="Blueberry muffins", unit="muffin", yield_=12, oven=25, prep=20, price=3.50,
-         items=dict(flour=375, sugar=200, oil=120, eggs=2, milk=240, powder=12, salt=4, blueberries=340,
-                    vanilla=5, bags=12)),
+    dict(id="banana", name="Banana bread", unit="loaf", yield_=1, oven=55, prep=15, price=9.00, items=BANANA,
+         note="3 bananas, 1/3 cup butter, 3/4 cup sugar, 2 eggs, 1 tsp baking soda, 1 tbsp vanilla, "
+              "1 1/2 cups flour. Mix, pour into a greased pan, bake at 350\u00b0F for 55 min. "
+              "Alternate: 325\u00b0F for 50 min plus a 3 min broil for color."),
+    dict(id="chipbanana", name="Chocolate chip banana bread", unit="loaf", yield_=1, oven=55, prep=15, price=11.00,
+         items={**BANANA, "chips": 85},
+         note="Same as banana bread plus about 1/2 cup chocolate chips (the amount is an estimate). "
+              "Reese's chips work too."),
+    dict(id="pumpkin", name="Pumpkin bread", unit="loaf", yield_=1, oven=50, prep=20, price=10.00,
+         items=dict(flour=188, pumpkin=184, sugar=150, oil=59, butter=57, eggs=2, vanilla=5, spice=5.6,
+                    soda=3, powder=4, salt=1.5, loafbags=1),
+         note="1 1/2 cups flour, 3/4 cup pumpkin puree, 3/4 cup sugar, 1/4 cup vegetable oil, 1/4 cup melted butter, "
+              "2 large eggs, 1 tsp vanilla, 2 tsp pumpkin pie spice, 1/2 tsp baking soda, 1 tsp baking powder, "
+              "1/4 tsp salt. Mix wet first, then mix in dry. Bake at 350\u00b0F for 50 min."),
 ]
 
 # ---------------------------------------------------------------------------
@@ -76,12 +78,10 @@ RECIPES = [
 #    Baseline = Farmstand, weekday, Spring, no rain.
 # ---------------------------------------------------------------------------
 TRUE = {
-    #            base  ref   slope market direct wkend summer fall  rain   sd    price options
-    "cookie":    (22, 2.50, -8.0,  18,  -10,    6,    3,    5,   -6,  4.0, [2.25, 2.50, 2.75, 3.00]),
-    "sourdough": ( 6, 9.00, -1.5,   6,   -2,    2,   -1,    2,   -2,  1.5, [8.00, 9.00, 10.00]),
-    "roll":      ( 9, 4.00, -4.0,  10,   -3,    5,   -1,    4,   -3,  2.5, [3.50, 4.00, 4.50]),
-    "banana":    ( 3, 10.0, -0.8,   3,    0,    1,    0,    1,   -1,  1.0, [9.00, 10.00, 11.00]),
-    "muffin":    (10, 3.50, -5.0,   9,   -4,    3,    4,    0,   -3,  2.5, [3.00, 3.50, 4.00]),
+    #             base ref   slope market direct wkend summer fall  rain   sd    price options
+    "banana":     (5,  9.0, -1.2,   7,   -1,   2.0,  0.0,  2.0, -2.0, 1.6, [8.00, 9.00, 10.00]),
+    "chipbanana": (3, 11.0, -1.0,   5,    0,   1.5,  0.5,  1.0, -1.5, 1.3, [10.00, 11.00, 12.00]),
+    "pumpkin":    (2, 10.0, -1.0,   5,    1,   1.5, -1.0,  6.0, -1.5, 1.5, [9.00, 10.00, 11.00]),
 }
 RAIN_P = {4: .38, 5: .35, 6: .30, 7: .27, 8: .27, 9: .28, 10: .32, 11: .36}
 
@@ -123,11 +123,9 @@ while day <= dt.date(2026, 11, 30):
             price = float(rng.choice(TRUE[pid][10]))
             mu, sd = expected_units(pid, price, venue, int(wd >= 5), season(m), rain)
             demand = max(0, int(round(mu + rng.normal(0, sd))))
-            # The baker aims a bit above a typical day (ignoring the weather), baking in
-            # half batches (one tray) for big-yield recipes and whole batches for loaves.
+            # The baker aims a bit above a typical day (ignoring the weather), whole loaves.
             plan_mu, _ = expected_units(pid, r["price"], venue, int(wd >= 5), season(m), 0)
-            tray = r["yield_"] // 2 if r["yield_"] >= 12 else r["yield_"]
-            baked = max(tray, math.ceil((plan_mu + 0.5 * sd) / tray) * tray)
+            baked = max(r["yield_"], math.ceil((plan_mu + 0.5 * sd) / r["yield_"]) * r["yield_"])
             sold = min(demand, baked)
             lines.append(dict(id=f"L{len(lines)+1:04d}", session=sid, product=pid, price=price,
                               baked=baked, sold=sold))
@@ -141,7 +139,7 @@ with open(DATA / "ingredients.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["id", "name", "pkg_size", "unit", "pkg_price", "store"])
     w.writerows(INGREDIENTS)
 recipes_out = [dict(id=r["id"], name=r["name"], unit=r["unit"], yield_=r["yield_"], oven=r["oven"],
-                    prep=r["prep"], price=r["price"],
+                    prep=r["prep"], price=r["price"], note=r["note"],
                     items=[dict(ing=k, qty=v) for k, v in r["items"].items()]) for r in RECIPES]
 (DATA / "recipes.json").write_text(json.dumps(recipes_out, indent=1))
 for fname, rows in (("sessions.csv", sessions), ("sales_lines.csv", lines)):
@@ -155,7 +153,7 @@ with open(DATA / "true_demand_params.csv", "w", newline="") as f:
 
 payload = dict(
     meta=dict(simulated=True, seed=SEED, generated_by="sim/simulate.py",
-              note="SIMULATED sample data for a made-up home bakery, Apr-Nov 2026. Not real sales."),
+              note="Recipes are Giovanni's real ones; ingredient prices are estimates; all sales are SIMULATED (Apr-Nov 2026)."),
     ingredients=[dict(id=i, name=n, size=s, unit=u, price=p, store=st) for i, n, s, u, p, st in INGREDIENTS],
     recipes=[{**{k: v for k, v in r.items() if k != "yield_"}, "yield": r["yield_"]} for r in recipes_out],
     sessions=sessions, lines=lines)
