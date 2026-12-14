@@ -47,7 +47,25 @@ estimated coefficients next to the true values the simulation used.
 | `sim/simulate.py` | Simulation script for the sample season |
 | `data/` | The same sample data as CSV and JSON, plus the true demand parameters |
 | `analysis/` | Verification scripts |
-| `docs/` | AI chat logs and write-up material |
+| `docs/chat-logs/` | AI chat logs from building the project (see below) |
+
+## AI chat logs
+
+The whole project was built with Claude (claude.ai Projects). The logs are in `docs/chat-logs/`:
+
+| File | What it covers |
+|---|---|
+| `00-my-initial-idea-and-pain-points.pdf` | My first prompt: the pain points I had as a baker and app ideas for each |
+| `01-project-chat.md` | Picking the scope, adding the "decide" half, hosting, sending my real recipes |
+| `02-build-thread.md` | Building the site, the simulation and the checks, going live on GitHub Pages, fixing the cached-recipe bug |
+| `03-write-up-thread.md` | Writing the pitch and technical explanation and putting the submission together |
+
+## Reproduce the numbers in the write-up
+
+On **1 · Forecast**, set the date to **2026-10-17**, the venue to **Market or event** and the chance of rain to **30%**.
+**2 · Bake plan** keeps its default limits (5 oven hours, 3 loaf pans, 6 prep hours, $120). The plan should be
+0 banana, 10 chocolate chip banana and 7 pumpkin loaves, $92.67 before the $30 booth fee.
+`analysis/verify_models.py` checks the same day.
 
 ## Limits
 
